@@ -1,0 +1,10 @@
+target/
+dist/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
+.env
+.env.*
+credentials.json
+credentials.json.bak

@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/slipstream-compat",
+    "crates/slipstream-core",
+    "crates/slipstream-decide",
+    "crates/slipstream-ground",
+    "crates/slipstream-providers",
+    "crates/slipstream-audio",
+    "crates/slipstream-macos",
+    "crates/slipstream-windows",
+    "crates/slipstream-linux",
+    "crates/slipstream-mcp",
+    "crates/slipstream-cli",
+]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+license = "MIT"
+description = "Native cross-platform voice and screen computer-use desktop runtime for any local or cloud AI model"
+authors = ["operantboog"]
+repository = "https://github.com/operantboog/open-slipstream"
+homepage = "https://github.com/operantboog/open-slipstream"
+keywords = ["computer-use", "desktop-automation", "local-llm", "ai-agent", "macos"]
+categories = ["command-line-utilities", "gui"]
+
+[workspace.dependencies]
+async-trait = "0.1.92"
+axum = { version = "0.8.9", features = ["ws", "macros"] }
+base64 = "0.23.1"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
+libc = "0.2.191"
+parking_lot = "0.13.0"
+regex = "1.13.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls", "stream"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["full"] }
+tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-webpki-roots"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "fmt"] }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+
+slipstream-compat = { path = "crates/slipstream-compat" }
+slipstream-core = { path = "crates/slipstream-core" }
+slipstream-decide = { path = "crates/slipstream-decide" }
+slipstream-ground = { path = "crates/slipstream-ground" }
+slipstream-providers = { path = "crates/slipstream-providers" }
+slipstream-audio = { path = "crates/slipstream-audio" }
+slipstream-macos = { path = "crates/slipstream-macos" }
+slipstream-windows = { path = "crates/slipstream-windows" }
+slipstream-linux = { path = "crates/slipstream-linux" }
+slipstream-mcp = { path = "crates/slipstream-mcp" }

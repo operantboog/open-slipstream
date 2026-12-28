@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-window-mode="full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Slipstream</title>
+  <meta name="theme-color" content="#FAF9F6" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC9ElEQVR42u3dTWrrMBSAUS0jkE2FrqrZVdtNlXZUjwIlNpiQWPfnwDd8k4aDrmVbfuN0OkurDT+B4BAcgkNwCA7BITgEh+AQHBIcgkNwCA7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOwSHBEbbr+/UWHDpfLm8Lha/Pj9+f7/umK4FjmolVEPct/xiOLoNjp4kIPuA4wsTW4AjuA475g2NncDCx2fHXp3BEGRwBFw84XrILrbF4wBFocMDRaxcKh4sJOAwOOJgIGxytB4etbMddqJtgBkedZaMFjiC7UA/eXEzUkVENR/bB4WUfJuJegdbBUWlw3Fr+ouXvmrhaJMaRdBe604SjCQbHv8ER0EQOHDV2oasmggyOfDgMDjhWTNRbJDKaiIVjWWMNDjhWKjNBQu1CK+AoICP14IiLI/U0Cb4LTY/DxQQc6fcmhQcHHExkw2FwwJEDR71dKBwGBxx2od1wHH/7y+CwWzE43ARjojaOpy8eBocHb3ahPXA8/OzN4Ojyss/+9SPLLnTrTcdcoEecXzP7xcT+YxNZiIyAv2/A/z/g6ccmFkNw+OpLYh9wzDxvF3xphGPyeTs4HNROuXjAMf+gNhwOasNhcMBhcMBhcMBhcMDRBEeuT0NFvk86DI62X5KsjyP1Z4CCP14ZBodlowKOYt8UjP+GyjA4yEiGo+rHaHO9KTgMDuftQuOoukhkPzYx+ZtghU04mhD9rKzBkQ+Hb4/CUXbNaHLebhx/nWFwwFFkoHQ+qH00DoMDjqxXG77mAIfBAYfBAYfBAYfBURrHwTc5DA5bWYOjCo4XTRaDo8izFYMDjhdeeVgkKj+yf8CHwdHoZZ+dr4EZHH3fId0iYpGAQ3AIDsEhOASHn0BwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSHBITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAgOwSE4BIfgkOAQHIJDcGhKf769ptXUy8RyAAAAAElFTkSuQmCC" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- COMPACT FLOATING TYPING COMMAND BAR (data-window-mode="bar") -->
+  <div id="compact-bar-shell" class="compact-bar-shell hidden" aria-label="Compact command bar">
+    <div class="compact-bar-card">
+      <form id="bar-form" class="compact-bar-row" autocomplete="off">
+        <div id="bar-drag-grip" class="compact-drag-grip" title="Drag to move bar · Double-click to re-center" aria-hidden="true">
+          <svg width="8" height="14" viewBox="0 0 8 14" fill="currentColor">
+            <circle cx="2" cy="2.5" r="1.15"/><circle cx="6" cy="2.5" r="1.15"/>
+            <circle cx="2" cy="7" r="1.15"/><circle cx="6" cy="7" r="1.15"/>
+            <circle cx="2" cy="11.5" r="1.15"/><circle cx="6" cy="11.5" r="1.15"/>
+          </svg>
+        </div>
+        <img src="/apple-touch-icon.png" alt="" class="compact-mark" width="20" height="20" title="Drag to move bar" />
+        <label for="bar-input" class="sr-only">Command</label>
+        <input id="bar-input" class="compact-input" type="text" placeholder="Enter a command..." />
+        <button type="button" id="bar-target-btn" class="compact-target" title="Cycle desktop scope">Whole screen</button>
+        <button type="button" id="bar-gpu-btn" class="compact-gpu-btn" role="switch" aria-checked="false" title="Real-Time GPU backend (click to toggle or configure)">GPU</button>
+        <span id="bar-target-status" class="sr-only" role="status"></span>
+        <button type="button" id="bar-to-pill-btn" class="compact-icon-btn" title="Switch to Voice Pill (⇧⌘\)" aria-label="Switch to Voice Pill">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="5.5" y="2" width="5" height="8" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="submit" id="bar-run-btn" class="compact-run-btn">Run</button>
+        <button type="button" id="bar-expand-btn" class="compact-icon-btn" title="Expand full window (⌘\)" aria-label="Expand full window">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L9 7M2.5 13.5L7 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+      <div id="bar-toast" class="compact-bar-toast hidden" role="status">
+        <div id="bar-toast-body" class="bar-toast-body" tabindex="0">
+          <div id="bar-toast-heading" class="bar-toast-heading hidden"></div>
+          <div id="bar-toast-text" class="bar-toast-text"></div>
+        </div>
+        <div id="bar-toast-footer" class="bar-toast-footer">
+          <span id="bar-toast-meta" class="bar-toast-meta"></span>
+          <div class="bar-toast-controls">
+            <button type="button" id="bar-toast-action" class="text-link hidden"></button>
+            <button type="button" id="bar-toast-secondary" class="text-link hidden"></button>
+            <button type="button" id="bar-toast-copy" class="text-link hidden">Copy</button>
+            <button type="button" id="bar-toast-close" class="text-link hidden">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPACT FLOATING VOICE PILL (data-window-mode="pill") -->
+  <div id="compact-pill-shell" class="compact-pill-shell hidden" aria-label="Compact voice pill">
+    <div class="compact-pill">
+      <div id="pill-drag-grip" class="compact-drag-grip" title="Drag to move pill · Double-click to re-center" aria-hidden="true">
+        <svg width="8" height="14" viewBox="0 0 8 14" fill="currentColor">
+          <circle cx="2" cy="2.5" r="1.15"/><circle cx="6" cy="2.5" r="1.15"/>
+          <circle cx="2" cy="7" r="1.15"/><circle cx="6" cy="7" r="1.15"/>
+          <circle cx="2" cy="11.5" r="1.15"/><circle cx="6" cy="11.5" r="1.15"/>
+        </svg>
+      </div>
+      <button type="button" id="pill-mic-btn" class="pill-main-btn">
+        <span id="pill-dot" class="pill-dot"></span>
+        <span id="pill-status-text">Tap to talk</span>
+      </button>
+      <div class="pill-actions">
+        <button type="button" id="pill-to-bar-btn" class="compact-icon-btn" title="Switch to Typing Bar (⌘\)" aria-label="Switch to Typing Bar">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="12" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4.5 6.8h1M7.5 6.8h1M10.5 6.8h1M5 9.5h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="button" id="pill-expand-btn" class="compact-icon-btn" title="Expand full window" aria-label="Expand full window">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L9 7M2.5 13.5L7 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL DESKTOP / MOBILE WORKSPACE (data-window-mode="full") -->
+  <div id="full-page-shell" class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/apple-touch-icon.png" alt="" class="brand-icon" width="22" height="22" />
+        <span class="brand-name">Slipstream</span>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <button type="button" class="nav-link active" data-view="home" aria-current="page">Home</button>
+        <button type="button" class="nav-link" data-view="models">Models</button>
+        <button type="button" class="nav-link" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" id="privacy-status-btn" class="status-trigger" title="Change model or sign in">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status-label">On this Mac</span>
+        </button>
+        <button type="button" id="collapse-bar-btn" class="icon-trigger compact-only-desktop" title="Compress to floating command bar (⌘\)" aria-label="Compress to command bar">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="5" width="12" height="6" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <span class="shortcut-hint">Bar</span>
+        </button>
+        <button type="button" id="open-palette-btn" class="icon-trigger" aria-label="Commands">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="10.6" y1="10.6" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="shortcut-hint">⌘K</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="notice-bar" class="notice-bar hidden" role="status">
+        <span id="notice-text"></span>
+        <div class="notice-actions">
+          <button type="button" id="notice-action" class="text-link hidden"></button>
+          <button type="button" id="notice-dismiss" class="text-link">Dismiss</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: HOME -->
+      <section id="view-home" class="view" aria-label="Home">
+        <form id="composer-form" class="composer" autocomplete="off">
+          <label for="composer-input" class="sr-only">Command</label>
+          <input
+            id="composer-input"
+            class="composer-input"
+            type="text"
+            placeholder="Enter a command..."
+          />
+          <div class="composer-bar">
+            <div class="composer-context">
+              <div class="picker" id="target-picker">
+                <button type="button" id="target-btn" class="picker-btn" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="target-label">Whole screen</span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div id="target-menu" class="picker-menu hidden" role="listbox" aria-label="Desktop scope">
+                  <button type="button" class="picker-option selected" role="option" aria-selected="true" data-value="Whole screen">Whole screen</button>
+                  <button type="button" class="picker-option" role="option" aria-selected="false" data-value="Current window">Current window</button>
+                  <button type="button" class="picker-option" role="option" aria-selected="false" data-value="Safari">Safari</button>
+                  <button type="button" class="picker-option" role="option" aria-selected="false" data-value="Finder">Finder</button>
+                </div>
+              </div>
+
+              <div class="picker" id="mode-picker">
+                <button type="button" id="mode-btn" class="picker-btn" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="mode-label">In background</span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div id="mode-menu" class="picker-menu hidden" role="listbox" aria-label="Action mode">
+                  <button type="button" class="picker-option selected" role="option" aria-selected="true" data-value="background">In background</button>
+                  <button type="button" class="picker-option" role="option" aria-selected="false" data-value="drive">Move cursor</button>
+                  <button type="button" class="picker-option" role="option" aria-selected="false" data-value="guide">Preview first</button>
+                </div>
+              </div>
+
+              <button type="button" id="composer-gpu-btn" class="picker-btn gpu-pill-btn" role="switch" aria-checked="false" title="Toggle Real-Time GPU backend">
+                <span id="composer-gpu-label">GPU</span>
+              </button>
+            </div>
+
+            <div class="composer-actions">
+              <button type="button" id="voice-btn" class="ghost-btn" aria-pressed="false" title="Use system speech recognition. Audio may be processed online.">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="2" width="5" height="8" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span id="voice-label">Voice</span>
+              </button>
+              <button type="submit" id="run-btn" class="primary-btn">Run</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="live-run-card" class="live-run-card hidden" role="status" aria-live="polite" aria-label="Live command progress">
+          <div class="live-run-head">
+            <div class="live-run-title-wrap">
+              <span id="live-run-dot" class="live-dot"></span>
+              <span id="live-run-phase" class="live-run-phase">Starting</span>
+            </div>
+            <div class="live-run-right">
+              <span id="live-run-elapsed" class="live-run-elapsed">0.0s</span>
+              <button type="button" id="live-run-stop-btn" class="ghost-btn live-stop-btn">Stop</button>
+            </div>
+          </div>
+          <div id="live-run-detail" class="live-run-detail"></div>
+          <ol id="live-run-steps" class="live-steps-list"></ol>
+        </div>
+
+        <div id="mission-card" class="mission-card hidden" role="region" aria-label="Active task">
+          <div class="mission-head">
+            <div class="mission-title-wrap">
+              <span id="mission-dot" class="mission-dot"></span>
+              <span id="mission-milestone" class="mission-milestone">Running task</span>
+            </div>
+            <span id="mission-stats" class="mission-stats"></span>
+          </div>
+          <div id="mission-latest" class="mission-latest"></div>
+          <figure id="mission-screenshot-wrap" class="mission-screenshot-wrap hidden">
+            <a id="mission-screenshot-link" class="mission-screenshot-link" target="_blank" rel="noopener noreferrer" aria-label="Open saved finished result screenshot in a new tab">
+              <img id="mission-screenshot-img" class="mission-screenshot-img" alt="Saved finished result screenshot" />
+            </a>
+            <figcaption id="mission-screenshot-caption" class="mission-screenshot-caption"></figcaption>
+          </figure>
+          <ol id="mission-events-list" class="live-steps-list hidden"></ol>
+          <div class="mission-foot">
+            <span id="mission-goal" class="mission-goal"></span>
+            <div class="mission-controls">
+              <button type="button" id="mission-copy-btn" class="ghost-btn hidden">Copy report</button>
+              <button type="button" id="mission-pause-btn" class="ghost-btn">Pause</button>
+              <button type="button" id="mission-stop-btn" class="ghost-btn">Stop</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stream-section">
+          <div class="section-head">
+            <h2 class="section-title">Conversation</h2>
+            <button type="button" id="clear-history-btn" class="text-link hidden">New thread</button>
+          </div>
+          <ul id="activity-list" class="activity-list thread-list" aria-label="Command conversation"></ul>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MODELS, SIGN-IN & API KEYS -->
+      <section id="view-models" class="view hidden" aria-label="Models">
+        <div class="page-intro">
+          <h1 class="page-title">Models</h1>
+          <p class="page-sub">Choose a model for commands and screenshots. Voice uses system speech recognition, which may send audio online even with a local model.</p>
+        </div>
+
+        <div id="models-list" class="sheet-list" role="radiogroup" aria-label="Model options"></div>
+
+        <div id="decision-model-card" class="sheet-list" aria-label="Fast decision model"></div>
+
+        <div id="realtime-gpu-card" class="sheet-list" aria-label="Real-Time GPU backend"></div>
+
+        <div id="mcp-preview" class="account-row">
+          <div class="account-info">
+            <span class="account-title">Claude Code MCP</span>
+            <span class="account-status">Preview only. Dry Run and Guide send no desktop input.</span>
+          </div>
+          <button type="button" id="copy-mcp-btn" class="ghost-btn">Copy MCP setup</button>
+        </div>
+
+        <details id="model-comparison" class="details-block">
+          <summary>Compare connections and test times</summary>
+          <div class="details-sheet">
+            <table class="compare-table connection-table" aria-label="Main model connections">
+              <thead>
+                <tr>
+                  <th scope="col">Main model</th>
+                  <th scope="col" class="num">Last test</th>
+                </tr>
+              </thead>
+              <tbody id="connection-results"></tbody>
+            </table>
+            <p class="diagnostic-note">Test connection times a short text reply, including retries. Results stay in this window. Model IDs may be aliases.</p>
+            <p class="diagnostic-note">Use Settings for command timings. A connection test can’t measure 4K accuracy or task completion.</p>
+            <p class="diagnostic-note">The decision model can use a different provider. Check both connections for data sharing and charges.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- VIEW 3: SETTINGS -->
+      <section id="view-settings" class="view hidden" aria-label="Settings">
+        <div class="page-intro">
+          <h1 class="page-title">Settings</h1>
+          <p class="page-sub">Window layout, safety limits, and keyboard control.</p>
+        </div>
+
+        <div class="sheet-list">
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Screen Recording</div>
+              <div class="setting-desc">Lets models see your screen during tasks.</div>
+            </div>
+            <div id="screen-perm-control">
+              <button type="button" id="open-screen-perm-btn" class="ghost-btn perm-action-btn">Grant access</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Accessibility</div>
+              <div class="setting-desc">Lets Slipstream click, type, and read controls.</div>
+            </div>
+            <div id="ax-perm-control">
+              <button type="button" id="open-ax-perm-btn" class="ghost-btn perm-action-btn">Grant access</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Window mode</div>
+            </div>
+            <div class="segmented" role="group" aria-label="Window mode">
+              <button type="button" id="win-full-btn" class="seg-btn active" aria-pressed="true">Full</button>
+              <button type="button" id="win-bar-btn" class="seg-btn" aria-pressed="false">Typing bar</button>
+              <button type="button" id="win-pill-btn" class="seg-btn" aria-pressed="false">Voice pill</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Appearance</div>
+            </div>
+            <div class="segmented" role="group" aria-label="Theme">
+              <button type="button" id="theme-light-btn" class="seg-btn active" aria-pressed="true">Light</button>
+              <button type="button" id="theme-dark-btn" class="seg-btn" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Default action style</div>
+              <div id="settings-mode-desc" class="setting-desc">Moves the pointer and clicks directly on screen.</div>
+            </div>
+            <div class="segmented" role="group" aria-label="Default action style" id="settings-mode-group">
+              <button type="button" class="seg-btn" data-settings-mode="background" aria-pressed="false">Background</button>
+              <button type="button" class="seg-btn" data-settings-mode="drive" aria-pressed="false">Cursor</button>
+              <button type="button" class="seg-btn" data-settings-mode="guide" aria-pressed="false">Preview</button>
+            </div>
+          </div>
+
+          <div class="setting-row toggle-row">
+            <div class="setting-copy">
+              <div class="setting-title">Ask before irreversible actions</div>
+              <div class="setting-desc">Pauses before deleting files, sending messages, or changing servers.</div>
+            </div>
+            <button type="button" id="safety-toggle-btn" class="switch-btn on" role="switch" aria-checked="true" aria-label="Ask before irreversible actions">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+
+          <div class="setting-row guard-row">
+            <div class="setting-copy">
+              <div class="setting-title">Session spending cap</div>
+              <div id="settings-budget-desc" class="setting-desc">$0.00 of $2.00 estimated cloud spend · Pauses at 50% and stops at cap.</div>
+            </div>
+            <div class="guard-controls">
+              <label for="budget-cap-input" class="sr-only">Session spending cap in USD</label>
+              <input id="budget-cap-input" class="guard-num-input" type="number" min="0" max="1000" step="0.50" value="2.00" inputmode="decimal" />
+              <button type="button" id="budget-save-btn" class="ghost-btn">Save</button>
+              <button type="button" id="budget-ack-btn" class="primary-btn hidden">Continue</button>
+              <button type="button" id="budget-reset-btn" class="ghost-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="setting-row toggle-row">
+            <div class="setting-copy">
+              <div class="setting-title">Idle auto-pause</div>
+              <div id="settings-idle-desc" class="setting-desc">Pauses interactive cloud sessions after 25 seconds without activity.</div>
+            </div>
+            <button type="button" id="idle-toggle-btn" class="switch-btn on" role="switch" aria-checked="true" aria-label="Idle auto-pause after 25 seconds">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Emergency stop</div>
+              <div class="setting-desc">Press Escape twice within a second to stop. Check for held keys or mouse buttons.</div>
+            </div>
+            <button type="button" id="test-stop-btn" class="ghost-btn perm-action-btn">Test stop</button>
+          </div>
+        </div>
+
+        <details id="system-diagnostics" class="details-block">
+          <summary>System diagnostics</summary>
+          <div class="details-sheet">
+            <p id="diag-empty" class="diagnostic-note">Run a command to see its timing here.</p>
+            <table id="diag-table" class="compare-table" aria-label="Last command in this window" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Last command</th>
+                  <th scope="col" class="num">Elapsed</th>
+                </tr>
+              </thead>
+              <tbody id="diag-tbody"></tbody>
+            </table>
+            <p id="diag-note" class="diagnostic-note" hidden>Engine timings can overlap. Task start and resume measure how long it took to accept the request. The target app may respond later.</p>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar (iPhone 18 Portrait) -->
+  <nav id="mobile-tabs-nav" class="mobile-tabs" aria-label="Mobile navigation">
+    <button type="button" class="mobile-tab active" data-view="home" aria-current="page">Home</button>
+    <button type="button" class="mobile-tab" data-view="models">Models</button>
+    <button type="button" class="mobile-tab" data-view="settings">Settings</button>
+  </nav>
+
+  <!-- Exclusive Confirmation Dialog / Mobile Bottom Sheet -->
+  <div id="confirm-backdrop" class="confirm-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirm-heading">
+    <div class="confirm-sheet">
+      <div id="confirm-heading" class="confirm-heading">Delete file</div>
+      <div id="confirm-subject" class="confirm-subject"></div>
+      <div id="confirm-destination" class="confirm-destination"></div>
+      <div class="confirm-actions">
+        <button type="button" id="confirm-cancel" class="ghost-btn confirm-btn">Cancel</button>
+        <button type="button" id="confirm-approve" class="danger-btn confirm-btn">Delete file</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Superhuman-style Command Palette (⌘K) -->
+  <div id="palette-backdrop" class="palette-backdrop hidden" role="dialog" aria-modal="true" aria-label="Commands">
+    <div class="palette-modal">
+      <div class="palette-search">
+        <input id="palette-input" class="palette-input" type="text" placeholder="Type a command..." aria-label="Search commands" autocomplete="off" />
+      </div>
+      <div id="palette-list" class="palette-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

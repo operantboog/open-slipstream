@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/operantboog/open-slipstream/schemas/slipstream-protocol.v1.json",
+  "title": "Slipstream Wire Protocol v1 (slipstream_v1_event)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tag", "t", "id", "session", "rev", "ts_ms", "data"],
+  "properties": {
+    "tag": {
+      "type": "string",
+      "const": "slipstream_v1_event"
+    },
+    "t": {
+      "type": "string",
+      "enum": [
+        "session.create",
+        "session.created",
+        "session.state_snapshot",
+        "state_revision",
+        "state_checkpoint",
+        "state_resync_required",
+        "task.activate",
+        "task.dismiss",
+        "task.finish",
+        "computer.commands",
+        "computer.command.results",
+        "computer.input.nack",
+        "computer.safety.started",
+        "computer.safety.finished",
+        "confirm.request",
+        "confirm.response",
+        "annotations.draw",
+        "annotations.clear",
+        "sovereignty.update",
+        "caliber.report",
+        "telemetry.report"
+      ]
+    },
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "session": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "rev": { "type": "integer", "minimum": 0 },
+    "ts_ms": { "type": "integer", "minimum": 0 },
+    "data": { "type": "object" }
+  },
+  "x-limits": {
+    "max_event_bytes": 65536,
+    "max_prefix_bytes": 32768,
+    "max_input_utf8_bytes": 8192,
+    "max_canvases": 32,
+    "max_history_blob_bytes": 8388608,
+    "frame_ring_slots": 8
+  },
+  "x-modes": ["dry-run", "guide", "background", "drive"],
+  "x-sovereignty": ["local-air-gap", "private-self-hosted", "hybrid-split", "frontier-live"]
+}

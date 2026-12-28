@@ -1,0 +1,39 @@
+[package]
+name = "slipstream-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "slipstream"
+path = "src/main.rs"
+
+[dependencies]
+async-trait.workspace = true
+axum.workspace = true
+base64.workspace = true
+clap.workspace = true
+image.workspace = true
+parking_lot.workspace = true
+reqwest.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+slipstream-audio.workspace = true
+slipstream-compat.workspace = true
+slipstream-core.workspace = true
+slipstream-decide.workspace = true
+slipstream-ground.workspace = true
+slipstream-linux.workspace = true
+slipstream-macos.workspace = true
+slipstream-mcp.workspace = true
+slipstream-providers.workspace = true
+slipstream-windows.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
